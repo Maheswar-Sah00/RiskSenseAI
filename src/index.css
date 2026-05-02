@@ -1,0 +1,431 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 97%;
+    --foreground: 20 25% 10%;
+
+    --card: 30 25% 99%;
+    --card-foreground: 20 25% 10%;
+
+    --popover: 30 25% 99%;
+    --popover-foreground: 20 25% 10%;
+
+    --primary: 25 35% 22%;
+    --primary-foreground: 38 50% 96%;
+
+    --secondary: 30 18% 93%;
+    --secondary-foreground: 20 25% 10%;
+
+    --muted: 30 14% 93%;
+    --muted-foreground: 20 10% 46%;
+
+    --accent: 38 60% 50%;
+    --accent-foreground: 25 35% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 38 60% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 25 30% 12%;
+    --sidebar-foreground: 30 15% 68%;
+    --sidebar-primary: 38 55% 65%;
+    --sidebar-primary-foreground: 25 30% 8%;
+    --sidebar-accent: 25 25% 18%;
+    --sidebar-accent-foreground: 38 40% 90%;
+    --sidebar-border: 25 20% 18%;
+    --sidebar-ring: 38 55% 65%;
+
+    /* Risk band colors — tuned for light backgrounds */
+    --band-clear: 152 55% 38%;
+    --band-caution: 38 88% 50%;
+    --band-warning: 25 90% 53%;
+    --band-restricted: 0 68% 50%;
+    --band-blocked: 0 58% 38%;
+
+    /* Severity colors */
+    --severity-critical: 0 68% 50%;
+    --severity-warning: 38 88% 50%;
+    --severity-info: 217 80% 58%;
+
+    /* Chart theming */
+    --chart-grid: 30 12% 91%;
+    --chart-axis: 30 12% 85%;
+    --chart-tick: 20 10% 46%;
+    --chart-tooltip-bg: 30 25% 99%;
+    --chart-tooltip-border: 30 15% 88%;
+    --chart-tooltip-text: 20 25% 10%;
+    --chart-line: 25 35% 22%;
+    --chart-heatmap: 38 60% 50%;
+
+    /* Surface variations */
+    --surface-raised: 30 25% 99%;
+    --surface-overlay: 30 20% 97%;
+
+    /* Premium warm tokens */
+    --gold: 38 60% 50%;
+    --gold-soft: 38 50% 70%;
+    --warm-shadow: 25 30% 15%;
+  }
+
+  .dark {
+    --background: 25 25% 7%;
+    --foreground: 30 20% 90%;
+
+    --card: 25 22% 10%;
+    --card-foreground: 30 20% 90%;
+
+    --popover: 25 22% 10%;
+    --popover-foreground: 30 20% 90%;
+
+    --primary: 38 55% 55%;
+    --primary-foreground: 25 30% 7%;
+
+    --secondary: 25 20% 14%;
+    --secondary-foreground: 30 20% 85%;
+
+    --muted: 25 18% 14%;
+    --muted-foreground: 20 10% 52%;
+
+    --accent: 38 55% 45%;
+    --accent-foreground: 30 20% 92%;
+
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 18% 16%;
+    --input: 25 18% 16%;
+    --ring: 38 55% 55%;
+
+    --sidebar-background: 25 28% 5%;
+    --sidebar-foreground: 30 12% 58%;
+    --sidebar-primary: 38 55% 60%;
+    --sidebar-primary-foreground: 25 28% 5%;
+    --sidebar-accent: 25 22% 11%;
+    --sidebar-accent-foreground: 38 40% 85%;
+    --sidebar-border: 25 18% 12%;
+    --sidebar-ring: 38 55% 60%;
+
+    --band-clear: 152 50% 42%;
+    --band-caution: 38 80% 55%;
+    --band-warning: 25 85% 56%;
+    --band-restricted: 0 62% 52%;
+    --band-blocked: 0 55% 42%;
+
+    --severity-critical: 0 62% 52%;
+    --severity-warning: 38 80% 55%;
+    --severity-info: 217 78% 62%;
+
+    --chart-grid: 25 18% 16%;
+    --chart-axis: 25 18% 20%;
+    --chart-tick: 20 10% 52%;
+    --chart-tooltip-bg: 25 22% 10%;
+    --chart-tooltip-border: 25 18% 16%;
+    --chart-tooltip-text: 30 20% 90%;
+    --chart-line: 38 55% 55%;
+    --chart-heatmap: 38 55% 55%;
+
+    --surface-raised: 25 22% 11%;
+    --surface-overlay: 25 25% 8%;
+
+    --gold: 38 55% 55%;
+    --gold-soft: 38 45% 40%;
+    --warm-shadow: 25 30% 5%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+}
+
+@layer components {
+  .font-mono-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+
+  .font-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* Band badge styles — professional pill badges */
+  .band-clear {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(var(--band-clear) / 0.1);
+    color: hsl(var(--band-clear));
+  }
+  .band-caution {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(var(--band-caution) / 0.12);
+    color: hsl(var(--band-caution) / 0.85);
+  }
+  .band-warning {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(var(--band-warning) / 0.1);
+    color: hsl(var(--band-warning));
+  }
+  .band-restricted {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(var(--band-restricted) / 0.08);
+    color: hsl(var(--band-restricted));
+  }
+  .band-blocked {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(var(--band-blocked) / 0.08);
+    color: hsl(var(--band-blocked));
+    animation: pulse-blocked 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-blocked {
+    0%, 100% { background: hsl(var(--band-blocked) / 0.08); }
+    50% { background: hsl(var(--band-blocked) / 0.16); }
+  }
+
+  /* Left border band indicators for table rows */
+  .border-band-clear { border-left: 3px solid hsl(var(--band-clear)); }
+  .border-band-caution { border-left: 3px solid hsl(var(--band-caution)); }
+  .border-band-warning { border-left: 3px solid hsl(var(--band-warning)); }
+  .border-band-restricted { border-left: 3px solid hsl(var(--band-restricted)); }
+  .border-band-blocked {
+    border-left: 3px solid hsl(var(--band-blocked));
+    animation: pulse-border-blocked 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border-blocked {
+    0%, 100% { border-left-color: hsl(var(--band-blocked)); }
+    50% { border-left-color: hsl(0 72% 51%); }
+  }
+
+  /* KPI card — premium elevated with warm shadow */
+  .kpi-card {
+    @apply rounded-xl p-5 relative overflow-hidden;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow:
+      0 1px 3px 0 hsl(var(--warm-shadow) / 0.06),
+      0 4px 16px -4px hsl(var(--warm-shadow) / 0.08),
+      inset 0 1px 0 0 hsl(var(--gold) / 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--gold) / 0.6), hsl(var(--gold) / 0.15));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .kpi-card:hover {
+    border-color: hsl(var(--gold) / 0.25);
+    box-shadow:
+      0 4px 20px -4px hsl(var(--warm-shadow) / 0.12),
+      0 8px 32px -8px hsl(var(--gold) / 0.08),
+      inset 0 1px 0 0 hsl(var(--gold) / 0.06);
+    transform: translateY(-2px);
+  }
+  .kpi-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Panel styling — warm shadow cards */
+  .panel {
+    @apply rounded-xl;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow:
+      0 1px 3px 0 hsl(var(--warm-shadow) / 0.05),
+      0 4px 12px -4px hsl(var(--warm-shadow) / 0.04),
+      inset 0 1px 0 0 hsl(var(--gold) / 0.02);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+  .panel:hover {
+    box-shadow:
+      0 2px 8px -2px hsl(var(--warm-shadow) / 0.1),
+      0 6px 20px -6px hsl(var(--warm-shadow) / 0.06),
+      inset 0 1px 0 0 hsl(var(--gold) / 0.03);
+  }
+
+  /* Glassmorphic panel — premium frosted look */
+  .panel-glass {
+    @apply rounded-xl;
+    background: hsl(var(--card) / 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.7);
+    box-shadow:
+      0 1px 2px 0 hsl(var(--warm-shadow) / 0.04),
+      0 4px 16px -4px hsl(var(--warm-shadow) / 0.07),
+      inset 0 1px 0 0 hsl(var(--gold) / 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .panel-glass:hover {
+    border-color: hsl(var(--gold) / 0.18);
+    box-shadow:
+      0 2px 8px -2px hsl(var(--warm-shadow) / 0.1),
+      0 8px 28px -8px hsl(var(--warm-shadow) / 0.08),
+      inset 0 1px 0 0 hsl(var(--gold) / 0.07);
+  }
+
+  /* Severity dots */
+  .severity-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+  .severity-critical { background: hsl(var(--severity-critical)); }
+  .severity-warning { background: hsl(var(--severity-warning)); }
+  .severity-info { background: hsl(var(--severity-info)); }
+
+  /* Scrollbar styling — warm and subtle */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.18);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.3);
+  }
+
+  /* Pulsing indicator */
+  .pulse-live {
+    animation: pulse-live 2s ease-in-out infinite;
+  }
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Premium table rows */
+  .premium-row {
+    @apply transition-colors duration-200;
+  }
+  .premium-row:hover {
+    background: hsl(var(--gold) / 0.04);
+  }
+
+  /* Gold accent line */
+  .gold-accent {
+    background: linear-gradient(90deg, hsl(var(--gold)), hsl(var(--gold) / 0.2));
+  }
+
+  /* Warm glow for interactive elements */
+  .warm-focus:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--gold) / 0.4);
+  }
+
+  /* Micro-interaction: button press */
+  .press-scale {
+    @apply transition-transform duration-100;
+  }
+  .press-scale:active {
+    transform: scale(0.97);
+  }
+
+  /* Card hover lift */
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px hsl(var(--warm-shadow) / 0.12);
+  }
+
+  /* Gold focus ring */
+  .gold-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--gold) / 0.35);
+  }
+
+  /* Empty state container */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 px-6 text-center;
+  }
+  .empty-state-icon {
+    @apply w-16 h-16 rounded-2xl flex items-center justify-center mb-4;
+    background: hsl(var(--muted));
+  }
+  .empty-state-title {
+    @apply text-sm font-heading tracking-wider text-foreground mb-1;
+  }
+  .empty-state-description {
+    @apply text-xs text-muted-foreground max-w-xs;
+  }
+
+  /* Live event slide-in animation */
+  @keyframes slide-in-event {
+    0% {
+      opacity: 0;
+      transform: translateY(-100%);
+      max-height: 0;
+    }
+    30% {
+      max-height: 60px;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 60px;
+    }
+  }
+  .animate-slide-in-event {
+    animation: slide-in-event 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    background: hsl(var(--gold) / 0.04);
+  }
+
+  /* Walkthrough highlight */
+  .walkthrough-highlight {
+    position: relative;
+    z-index: 72;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 4px hsl(var(--gold) / 0.4), 0 0 20px 4px hsl(var(--gold) / 0.15);
+    transition: box-shadow 0.3s ease;
+  }
+}
+
+/* Density mode — compact */
+.density-compact .kpi-card {
+  @apply p-3;
+}
+.density-compact .panel-glass {
+  @apply [&>*:first-child]:p-4;
+}
+.density-compact table th,
+.density-compact table td {
+  @apply py-1.5 px-3;
+}
+.density-compact .space-y-5 {
+  gap: 0.75rem;
+}
+.density-compact h3 {
+  @apply text-xs;
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+apscheduler
+python-dotenv
+requests
+httpx
+psycopg2-binary
